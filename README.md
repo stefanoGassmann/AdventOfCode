@@ -1,3 +1,7 @@
 # AdventOfCode
 
-![Advent of Code Stars](https://shields.io)
+| Day | Star |
+| :---: | :---: |
+| 1 | ⭐ |
+| 2 | ⭐ |
+| 3 | 🥈 |
