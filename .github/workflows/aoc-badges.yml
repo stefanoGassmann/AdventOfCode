@@ -1,0 +1,30 @@
+name: Update AoC Badges
+
+on:
+  schedule:
+    # Cada 6 horas
+    - cron: '15 */6 * * *'
+  # Permite ejecutación manual desde Actions
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update AoC badges
+        uses: joblo2213/AoC-badges@master
+        with:
+          userid: 5744320 # <-- REEMPLAZÁ ESTO CON TU USER ID
+          session: ${{ secrets.AOC_SESSION }}
+          year: 2015 # Opcional: si no lo ponés, toma el año actual automáticamente
+
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'Update AoC stars badge'
