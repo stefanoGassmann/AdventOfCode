@@ -1,3 +1,3 @@
 # AdventOfCode
 
-![Advent of Code Stars](https://shields.io⭐-0-yellow)
+![Advent of Code Stars](img.shields.io/badge/stars%20⭐-0-yellow)
