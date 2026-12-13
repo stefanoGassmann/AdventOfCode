@@ -1,5 +1,5 @@
 //
-// Created by tefa on 12/7/26.
+// Created by tefa on 12/9/26.
 //
 
 
@@ -7,45 +7,65 @@
 #include <set>
 #include <tuple>
 
+void onlySanta(std::string& secuence);
+void santaAndRoboSanta(std::string& secuence);
+struct coordenates movement(struct coordenates actualCoordenates, const char nextDirection);
+
+struct coordenates {
+    int x;
+    int y;
+
+    bool operator<(const coordenates& other) const{
+        return std::tie(x, y) < std::tie(other.x, other.y);
+    }
+};
+
+struct coordenates movement(struct coordenates actualCoordenates, const char nextDirection) {
+    switch (nextDirection) {
+        case '<':
+            --actualCoordenates.x;
+            break;
+        case '>':
+            ++actualCoordenates.x;
+            break;
+        case '^':
+            ++actualCoordenates.y;
+            break;
+        case 'v':
+            --actualCoordenates.y;
+            break;
+    }
+    return actualCoordenates;
+}
+
 int main() {
-
-    struct coordenates {
-        int x;
-        int y;
-
-        bool operator<(const coordenates& other) const{
-            return std::tie(x, y) < std::tie(other.x, other.y);
-        }
-    };
-
-
-    std::set<struct coordenates> houses;
 
     std::string secuence;
     std::cin >> secuence;
 
-    int actual_x = 0, actual_y = 0;
+    onlySanta(secuence);
+    santaAndRoboSanta(secuence);
+
+
+
+    return 0;
+}
+
+void onlySanta(std::string& secuence) {
+
+    struct coordenates santaCoordenates = {.x = 0, .y = 0};
+    std::set<struct coordenates> santaHouses;
+    santaHouses.insert(santaCoordenates); //Agrego la primera coordenada (0,0)
+
 
     for (const char c : secuence) {
-
-        houses.insert({.x = actual_x, .y = actual_y});
-        switch (c){
-            case '<':
-                --actual_x;
-                break;
-            case '>':
-                ++actual_x;
-                break;
-            case '^':
-                ++actual_y;
-                break;
-            case 'v':
-                --actual_y;
-                break;
-        }
+        santaCoordenates = movement(santaCoordenates, c);
+        santaHouses.insert(santaCoordenates);
     }
 
-    houses.insert({.x = actual_x, .y = actual_y});
-    std::cout << "Cantidad de casas : " << houses.size() << std::endl;
-    return 0;
+    std::cout << "Cantidad de casas : " << santaHouses.size() << std::endl;
+}
+
+void santaAndRoboSanta(std::string& secuence) {
+    
 }
