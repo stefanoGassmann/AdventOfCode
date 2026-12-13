@@ -46,8 +46,6 @@ int main() {
     onlySanta(secuence);
     santaAndRoboSanta(secuence);
 
-
-
     return 0;
 }
 
@@ -67,5 +65,28 @@ void onlySanta(std::string& secuence) {
 }
 
 void santaAndRoboSanta(std::string& secuence) {
-    
+
+    struct coordenates santaCoordenates = {.x = 0, .y = 0};
+    struct coordenates roboSantaCoordenates = {.x = 0, .y = 0};
+    std::set<struct coordenates> houses;
+
+
+    //Agrego las primeras coordenada (0,0)
+    houses.insert(santaCoordenates);
+
+    for (int i = 0; i < secuence.length(); ++i) {
+
+        if (i%2 == 0) {
+            santaCoordenates = movement(santaCoordenates, secuence[i]);
+            houses.insert(santaCoordenates);
+        }else{
+            roboSantaCoordenates = movement(roboSantaCoordenates, secuence[i]);
+            houses.insert(roboSantaCoordenates);
+        }
+    }
+
+    std::cout << "Santa And Robo-Santa: " << houses.size() << std::endl;
+
+
+
 }
